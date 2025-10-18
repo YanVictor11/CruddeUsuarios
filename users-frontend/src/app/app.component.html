@@ -1,0 +1,69 @@
+<div class="container">
+  <h1>{{ title }}</h1>
+
+  <!-- Seção de Erro -->
+  <div *ngIf="errorMessage" class="alert alert-danger">
+    {{ errorMessage }}
+  </div>
+
+  <!-- Seção de Loading -->
+  <div *ngIf="isLoading" class="loading-spinner">
+    <p>Carregando usuários...</p>
+  </div>
+
+  <!-- Formulário de Criação e Edição -->
+  <div class="form-card">
+    <h2>{{ isEditing ? 'Editar Usuário' : 'Adicionar Novo Usuário' }}</h2>
+    <form (ngSubmit)="isEditing ? updateUser() : createUser()">
+      <div class="form-group">
+        <label for="name">Nome:</label>
+        <input type="text" id="name" name="name" [(ngModel)]="newUser.name" required>
+      </div>
+      <div class="form-group">
+        <label for="email">Email:</label>
+        <input type="email" id="email" name="email" [(ngModel)]="newUser.email" required>
+      </div>
+      <div class="form-group">
+        <label for="age">Idade:</label>
+        <input type="number" id="age" name="age" [(ngModel)]="newUser.age" required>
+      </div>
+      <div class="form-actions">
+        <button type="submit">{{ isEditing ? 'Atualizar' : 'Salvar' }}</button>
+        <button type="button" *ngIf="isEditing" (click)="cancelEdit()">Cancelar</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Tabela de Usuários -->
+  <div class="user-table" *ngIf="!isLoading && !errorMessage">
+    <h2>Lista de Usuários</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Nome</th>
+          <th>Email</th>
+          <th>Idade</th>
+          <th>Ações</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- Loop para exibir cada usuário -->
+        <tr *ngFor="let user of users">
+          <td>{{ user.id }}</td>
+          <td>{{ user.name }}</td>
+          <td>{{ user.email }}</td>
+          <td>{{ user.age }}</td>
+          <td class="actions">
+            <button (click)="setEditingUser(user)">Editar</button>
+            <button (click)="deleteUser(user.id)">Excluir</button>
+          </td>
+        </tr>
+        <!-- Mensagem se não houver usuários -->
+        <tr *ngIf="users.length === 0">
+          <td colspan="5">Nenhum usuário encontrado.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

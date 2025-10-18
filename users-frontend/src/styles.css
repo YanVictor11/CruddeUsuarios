@@ -1,0 +1,20 @@
+/*
+ * O Angular Material já foi instalado, este arquivo garante que o Tailwind CSS
+ * e a fonte Inter sejam carregados, e que o layout seja otimizado.
+ */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body {
+  height: 100%;
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  background-color: #f3f4f6; /* Fundo cinza claro */
+}
+
+/* Garante que o Angular use a fonte Inter */
+.mat-app-background {
+  font-family: 'Inter', sans-serif !important;
+}
